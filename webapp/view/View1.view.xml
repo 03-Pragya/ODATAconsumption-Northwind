@@ -1,0 +1,64 @@
+<mvc:View
+    controllerName="com.demo.odataconsumption.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="page"
+        title="Northwind Categories">
+
+        <content>
+
+            <SearchField
+                id="searchField"
+                width="100%"
+                placeholder="Search Category"
+                liveChange="onSearch"/>
+
+            <Table
+                id="categoryTable"
+                items="{/Categories}">
+
+                <columns>
+
+                    <Column>
+                        <Text text="Category ID"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Category Name"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Description"/>
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem 
+                        type="Navigation"
+                        press="onItemPress">
+
+                        <cells>
+
+                            <Text text="{CategoryID}"/>
+
+                            <Text text="{CategoryName}"/>
+
+                            <Text text="{Description}"/>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,65 @@
+<mvc:View
+    controllerName="com.demo.odataconsumption.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="detailPage"
+        title="Products"
+        showNavButton="true"
+        navButtonPress="onNavBack">
+
+        <content>
+
+            <Table
+                id="productTable"
+                items="{/Products}">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Products" level="H2"/>
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+
+                    <Column>
+                        <Text text="Product Name"/>
+                    </Column>
+
+                    <Column hAlign="End">
+                        <Text text="Unit Price"/>
+                    </Column>
+
+                    <Column hAlign="Center">
+                        <Text text="Units In Stock"/>
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text text="{ProductName}"/>
+
+                            <ObjectNumber
+                                number="{UnitPrice}"/>
+
+                            <Text text="{UnitsInStock}"/>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
